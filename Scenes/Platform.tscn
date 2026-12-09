@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://7f2tnr18k18l"]
+
+[ext_resource type="Script" uid="uid://kdaskpmbgho5" path="res://Scripts/PlatformCollisionResize.gd" id="1_pquxj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
+size = Vector2(143, 95)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7fcwl"]
+
+[node name="Platform" type="StaticBody2D" unique_id=2043747250]
+script = ExtResource("1_pquxj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1526129025]
+shape = SubResource("RectangleShape2D_cekun")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=900110221]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.5
+offset_top = -47.5
+offset_right = 71.5
+offset_bottom = 47.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_7fcwl")
