@@ -4,22 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://7f2tnr18k18l" path="res://Scenes/Platform.tscn" id="2_frf35"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
-size = Vector2(90, 180)
+size = Vector2(100, 150)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m8qwt"]
-size = Vector2(45, 90)
+size = Vector2(50, 75)
 
 [node name="MainGame" type="Node2D" unique_id=1316417511]
 
 [node name="Jasmine" type="CharacterBody2D" parent="." unique_id=1311118609]
 script = ExtResource("1_8etcy")
-
-[node name="SolidCollisionBox" type="CollisionShape2D" parent="Jasmine" unique_id=1434280247]
-shape = SubResource("RectangleShape2D_cekun")
-
-[node name="DangerCollisionBox" type="CollisionShape2D" parent="Jasmine" unique_id=2006011058]
-shape = SubResource("RectangleShape2D_m8qwt")
-debug_color = Color(0.9286083, 0.13538301, 0.5740215, 0.41960785)
 
 [node name="Sprite" type="ColorRect" parent="Jasmine" unique_id=781986221]
 anchors_preset = 8
@@ -27,13 +20,20 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -90.0
-offset_right = 45.0
-offset_bottom = 90.0
+offset_left = -50.0
+offset_top = -75.0
+offset_right = 50.0
+offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.6313726, 0.7411765, 0.88235295, 1)
+
+[node name="SolidCollisionBox" type="CollisionShape2D" parent="Jasmine" unique_id=1434280247]
+shape = SubResource("RectangleShape2D_cekun")
+
+[node name="DangerCollisionBox" type="CollisionShape2D" parent="Jasmine" unique_id=2006011058]
+shape = SubResource("RectangleShape2D_m8qwt")
+debug_color = Color(0.9286083, 0.13538301, 0.5740215, 0.41960785)
 
 [node name="Platform" parent="." unique_id=2043747250 instance=ExtResource("2_frf35")]
 position = Vector2(384, 903.00006)
