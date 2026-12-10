@@ -1,8 +1,13 @@
 extends CharacterBody2D
 
+@onready var ManaBar: ProgressBar = %ManaBar
+
 var MaxMana = 100
 var Mana = 100
 var ManaPerSecond = 20
+var TimeUntilRecovery = 0.0
+var Recovering = false
+var CanRecover = false
 
 var GroundSpeed = 700.0
 var GroundAccel = 6000.0
@@ -10,7 +15,7 @@ var GroundDecel = 7500.0
 
 var AirSpeed = 600.0
 var AirAccel = 2100.0
-var AirDecel = 1750.0
+var AirDecel = 1500.0
 
 var JumpPower = -1500.0
 var Gravity = 2000.0
@@ -23,9 +28,14 @@ var Direction = 0.0
 var WindDirection = Vector2.ZERO
 var WindBoostAccel = 1000.0
 var WindHoverAccel = 900.0
-var WindMaxBoost = 800.0
+var WindMaxBoost = 8000.0
 var WindRiseSpeed = -400.0
 var WindFallAccel = 1000.0
+var WindTime = 0.0
+	
+func _SetManaBar():
+	ManaBar.max_value = MaxMana
+	ManaBar.value = Mana
 
 func _input(Event: InputEvent) -> void:
 	if Event.is_action_pressed("Jump") && is_on_floor(): VelocityY = JumpPower
@@ -33,8 +43,18 @@ func _input(Event: InputEvent) -> void:
 
 func _physics_process(Delta: float) -> void:
 	var OnFloor = is_on_floor()
+	var LastWindDirection = WindDirection
 	Direction = Input.get_axis("MoveLeft", "MoveRight")
 	WindDirection = Input.get_vector("WindLeft", "WindRight", "WindUp", "WindDown")
+	
+	_SetManaBar()
+	
+	if TimeUntilRecovery > 0.0: TimeUntilRecovery -= Delta
+	CanRecover = TimeUntilRecovery <= 0.0
+	
+	if CanRecover && WindDirection == Vector2.ZERO:
+		if Mana + (Delta * ManaPerSecond) > MaxMana: Mana = MaxMana
+		else: Mana += (Delta * ManaPerSecond)
 	
 	if Direction != 0.0:
 		if OnFloor:
@@ -45,20 +65,28 @@ func _physics_process(Delta: float) -> void:
 		else: 
 			if sign(VelocityX) != sign(Direction) || abs(VelocityX) < AirSpeed: VelocityX = move_toward(VelocityX, (GroundSpeed if OnFloor else AirSpeed) * Direction, Delta * (GroundAccel if OnFloor else AirAccel))
 			else: VelocityX = move_toward(VelocityX, AirSpeed * Direction, Delta * (AirDecel * 0.35))
-	else: VelocityX = move_toward(VelocityX, 0.0, Delta * (GroundDecel if OnFloor else AirAccel))
+	else: VelocityX = move_toward(VelocityX, 0.0, Delta * (GroundDecel if OnFloor else AirDecel))
 	
 	if !OnFloor && !(!OnFloor and WindDirection.y < 0.0 and VelocityY >= -100.0): VelocityY += (Gravity if (sign(VelocityY) != -1.0) else (Gravity * FallGravityMult)) * Delta
-	if WindDirection != Vector2.ZERO:
+	skew = move_toward(skew, deg_to_rad(10.0 * sign(WindDirection.x)), Delta / 5.0)
+	
+	if Mana > 0.0 && WindDirection != Vector2.ZERO:
+		Mana -= Delta * 20.0
+		WindTime += Delta
+		
 		if OnFloor:
 			VelocityX += WindDirection.x * (WindHoverAccel * 0.4) * Delta
 			if WindDirection.y < 0.0: VelocityY = WindRiseSpeed
 		else:
 			if (Direction != 0.0): VelocityX = move_toward(VelocityX, WindMaxBoost * WindDirection.x, WindBoostAccel * Delta)
-			else: VelocityX = move_toward(VelocityX, (AirSpeed * 0.4) * WindDirection.x, WindHoverAccel * Delta)
+			else: VelocityX = move_toward(VelocityX, (AirSpeed * 0.8) * WindDirection.x, WindHoverAccel * Delta)
 			
 			if VelocityY < -100.0 and WindDirection.y < 0.0: VelocityY += WindDirection.y * WindBoostAccel * Delta
 			elif WindDirection.y < 0.0: VelocityY = move_toward(VelocityY, WindRiseSpeed * abs(WindDirection.y), WindHoverAccel * 2.0 * Delta)
 			elif WindDirection.y > 0.0: VelocityY += WindDirection.y * WindFallAccel * Delta
+	elif LastWindDirection != Vector2.ZERO:
+		TimeUntilRecovery = WindTime / 4.0
+		WindTime = 0.0
 	
 	velocity = Vector2(VelocityX, VelocityY)
 	move_and_slide()
