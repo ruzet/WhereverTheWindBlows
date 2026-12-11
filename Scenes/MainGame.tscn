@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://djkqcnter42hm"]
 
 [ext_resource type="Script" uid="uid://ciig5j3bcwjjj" path="res://Scripts/Player.gd" id="1_8etcy"]
-[ext_resource type="PackedScene" uid="uid://7f2tnr18k18l" path="res://Scenes/Platform.tscn" id="2_frf35"]
-[ext_resource type="PackedScene" uid="uid://br3pt8xp5y6jj" path="res://Scenes/Spikes.tscn" id="3_yprpe"]
+[ext_resource type="Script" uid="uid://vb5ystmvokpq" path="res://Scripts/RoomManager.gd" id="1_frf35"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
 size = Vector2(100, 150)
@@ -11,6 +10,7 @@ size = Vector2(100, 150)
 size = Vector2(50, 75)
 
 [node name="MainGame" type="Node2D" unique_id=1316417511]
+script = ExtResource("1_frf35")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1170889598]
 
@@ -57,18 +57,10 @@ shape = SubResource("RectangleShape2D_cekun")
 shape = SubResource("RectangleShape2D_m8qwt")
 debug_color = Color(0.9286083, 0.13538301, 0.5740215, 0.41960785)
 
-[node name="Platform1" parent="." unique_id=2043747250 instance=ExtResource("2_frf35")]
-position = Vector2(384, 903.00006)
-scale = Vector2(11.611178, -6.7932687)
-
-[node name="Platform2" parent="." unique_id=1321978796 instance=ExtResource("2_frf35")]
-position = Vector2(1460, 299.00003)
-scale = Vector2(7.641954, -1.8182163)
-
-[node name="Spikes" parent="." unique_id=1743017141 instance=ExtResource("3_yprpe")]
-position = Vector2(1608.0001, 164)
-scale = Vector2(6, 6)
-SpikeSize = 96.0
-
 [node name="LeftSpawn" type="Node2D" parent="." unique_id=1886412358]
 position = Vector2(117, 414)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=876862077]
+offset = Vector2(960, 540)
+
+[node name="CurrentRoom" type="Node2D" parent="." unique_id=383747297]
