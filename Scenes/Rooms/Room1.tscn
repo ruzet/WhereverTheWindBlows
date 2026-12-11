@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://7f2tnr18k18l" path="res://Scenes/Platform.tscn" id="1_o25ql"]
 [ext_resource type="PackedScene" uid="uid://br3pt8xp5y6jj" path="res://Scenes/Spikes.tscn" id="2_f4spw"]
+[ext_resource type="PackedScene" uid="uid://cumtj8tvlb0ea" path="res://Scenes/Exit.tscn" id="3_f4spw"]
 
 [node name="Room1" type="Node2D" unique_id=524783485]
 
@@ -21,7 +22,10 @@ SpikeSize = 96.0
 [node name="Spawns" type="Node2D" parent="." unique_id=1358695156]
 
 [node name="LeftSpawn" type="Marker2D" parent="Spawns" unique_id=1716689272]
-position = Vector2(185, 364)
+position = Vector2(182, 417)
 
 [node name="Right" type="Marker2D" parent="Spawns" unique_id=2003610644]
 position = Vector2(1833, 94)
+
+[node name="Exit" parent="Spawns" unique_id=1853963211 instance=ExtResource("3_f4spw")]
+position = Vector2(-1, 33)

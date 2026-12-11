@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cumtj8tvlb0ea"]
+
+[ext_resource type="Script" uid="uid://hbk6ha6gl65s" path="res://Scripts/Exit.gd" id="1_vhj0n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pntgd"]
+
+[node name="Exit" type="Area2D" unique_id=1853963211]
+script = ExtResource("1_vhj0n")
+NextRoom = "uid://60y070clgk0d"
+LeftSpawn = true
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=931764990]
+scale = Vector2(15.870985, 15.870985)
+shape = SubResource("RectangleShape2D_pntgd")
