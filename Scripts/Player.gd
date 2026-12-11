@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
 @onready var ManaBar: ProgressBar = %ManaBar
+@onready var CurrentSpawn: Node2D = $"../LeftSpawn"
+
+var Hit = false 
 
 var MaxMana = 100
 var Mana = 100
@@ -36,6 +39,38 @@ var WindTime = 0.0
 func _SetManaBar():
 	ManaBar.max_value = MaxMana
 	ManaBar.value = Mana
+	
+func _Hit(Body: Object):
+	if Body != self || Hit: return
+	Hit = true
+	z_index = 100
+	
+	var FlyUpTween = create_tween()
+	FlyUpTween.set_ease(Tween.EASE_IN)
+	FlyUpTween.set_trans(Tween.TRANS_QUINT)
+	FlyUpTween.tween_property(self, "global_position:y", global_position.y - 1000, 1)
+	
+	var FlyLeftTween = create_tween()
+	FlyLeftTween.set_ease(Tween.EASE_OUT)
+	FlyLeftTween.set_trans(Tween.TRANS_QUAD)
+	FlyLeftTween.tween_property(self, "global_position:x", global_position.x - 300, 0.9)
+	
+	await FlyUpTween.finished
+	global_position = Vector2(CurrentSpawn.global_position.x, -1000)
+	
+	var FlyDownTween = create_tween()
+	FlyDownTween.set_ease(Tween.EASE_OUT)
+	FlyDownTween.set_trans(Tween.TRANS_QUINT)
+	FlyDownTween.tween_property(self, "global_position", CurrentSpawn.global_position, 2)
+	
+	await FlyDownTween.finished
+	VelocityX = 0
+	VelocityY = 0
+	Hit = false
+	
+func _ready() -> void:
+	for Danger: Area2D in get_tree().get_nodes_in_group("Danger"):
+		Danger.body_entered.connect(_Hit)
 
 func _input(Event: InputEvent) -> void:
 	if Event.is_action_pressed("Jump") && is_on_floor(): VelocityY = JumpPower
@@ -46,6 +81,8 @@ func _physics_process(Delta: float) -> void:
 	var LastWindDirection = WindDirection
 	Direction = Input.get_axis("MoveLeft", "MoveRight")
 	WindDirection = Input.get_vector("WindLeft", "WindRight", "WindUp", "WindDown")
+	
+	if Hit: return
 	
 	_SetManaBar()
 	

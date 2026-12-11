@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://br3pt8xp5y6jj"]
+
+[ext_resource type="Texture2D" uid="uid://bau2plu4ytlap" path="res://Assets/Spike.png" id="1_xsnhq"]
+[ext_resource type="Script" uid="uid://cq7vhcq7wr57l" path="res://Scripts/Spikes.gd" id="2_vo256"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pa3pj"]
+size = Vector2(39, 5)
+
+[node name="Spikes" type="Sprite2D" unique_id=1743017141]
+texture_repeat = 2
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("1_xsnhq")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 16)
+script = ExtResource("2_vo256")
+Spikes = 3
+SpikeSize = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1762937802 groups=["Danger"]]
+
+[node name="Hitbox" type="CollisionShape2D" parent="Area2D" unique_id=1215762039]
+shape = SubResource("RectangleShape2D_pa3pj")
+debug_color = Color(0.90767294, 0.26913252, 0.37704653, 0.41960785)
