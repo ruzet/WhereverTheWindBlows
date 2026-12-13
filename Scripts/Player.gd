@@ -42,17 +42,24 @@ func _SetManaBar():
 	ManaBar.max_value = MaxMana
 	ManaBar.value = Mana
 	
+func Transition(TimeBetween: float):
+	var OpaqueTween = create_tween()
+	OpaqueTween.tween_property(%TransitionCover, "modulate:a", 1, 1)
+	
+	await get_tree().create_timer(TimeBetween).timeout
+	
+	var TransparentTween = create_tween()
+	TransparentTween.tween_property(%TransitionCover, "modulate:a", 0, 1)
+	
 func GotHit(Body: Object):
 	if Body != self || Hit || Teleporting: return
 	Hit = true
 	z_index = 100
-	
+	Transition(1.5)
 	var FlyUpTween = create_tween()
 	FlyUpTween.set_ease(Tween.EASE_IN)
 	FlyUpTween.set_trans(Tween.TRANS_QUINT)
-	FlyUpTween.set_parallel(true)
 	FlyUpTween.tween_property(self, "global_position:y", global_position.y - 1000, 1)
-	FlyUpTween.tween_property(%TransitionCover, "modulate:a", 1, 1)
 	
 	var FlyLeftTween = create_tween()
 	FlyLeftTween.set_ease(Tween.EASE_OUT)
@@ -66,9 +73,7 @@ func GotHit(Body: Object):
 	var FlyDownTween = create_tween()
 	FlyDownTween.set_ease(Tween.EASE_OUT)
 	FlyDownTween.set_trans(Tween.TRANS_QUINT)
-	FlyDownTween.set_parallel(true)
 	FlyDownTween.tween_property(self, "global_position", CurrentSpawn.global_position, 2)
-	FlyDownTween.tween_property(%TransitionCover, "modulate:a", 0, 1)
 	
 	await FlyDownTween.finished
 	VelocityX = 0

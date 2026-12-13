@@ -11,8 +11,10 @@ func LoadRoom(RoomName: String, SpawnName: String = "LeftSpawn"):
 	for Child in CurrentRoom.get_children(): Child.queue_free()
 	CurrentRoom.add_child(LoadedRoom)
 	
-	if !Jasmine.CurrentSpawn: Jasmine.CurrentSpawn = LoadedRoom.find_child(SpawnName)
+	Jasmine.Teleporting = false
+	Jasmine.CurrentSpawn = LoadedRoom.find_child(SpawnName)
 	Jasmine.global_position = Jasmine.CurrentSpawn.global_position
+	Camera.global_position = Jasmine.global_position
 	
 	for Danger: Area2D in get_tree().get_nodes_in_group("Danger"): Danger.body_entered.connect(Jasmine.GotHit)
 	Camera.limit_left = 0
