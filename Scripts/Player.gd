@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var Camera: Camera2D = $"../Camera"
 
 var Hit = false 
+var Teleporting = false
 
 var MaxMana = 100
 var Mana = 100
@@ -42,28 +43,32 @@ func _SetManaBar():
 	ManaBar.value = Mana
 	
 func GotHit(Body: Object):
-	if Body != self || Hit: return
+	if Body != self || Hit || Teleporting: return
 	Hit = true
 	z_index = 100
-	Camera.TweenToSpawn()
 	
 	var FlyUpTween = create_tween()
 	FlyUpTween.set_ease(Tween.EASE_IN)
 	FlyUpTween.set_trans(Tween.TRANS_QUINT)
+	FlyUpTween.set_parallel(true)
 	FlyUpTween.tween_property(self, "global_position:y", global_position.y - 1000, 1)
+	FlyUpTween.tween_property(%TransitionCover, "modulate:a", 1, 1)
 	
 	var FlyLeftTween = create_tween()
 	FlyLeftTween.set_ease(Tween.EASE_OUT)
 	FlyLeftTween.set_trans(Tween.TRANS_QUAD)
-	FlyLeftTween.tween_property(self, "global_position:x", global_position.x - 300, 0.9)
+	FlyLeftTween.tween_property(self, "global_position:x", global_position.x - (300 * sign(global_position.x - CurrentSpawn.global_position.x)), 0.9)
 	
-	await FlyUpTween.finished
+	await get_tree().create_timer(1.5).timeout
 	global_position = Vector2(CurrentSpawn.global_position.x, -1000)
+	Camera.TPToSpawn()
 	
 	var FlyDownTween = create_tween()
 	FlyDownTween.set_ease(Tween.EASE_OUT)
 	FlyDownTween.set_trans(Tween.TRANS_QUINT)
+	FlyDownTween.set_parallel(true)
 	FlyDownTween.tween_property(self, "global_position", CurrentSpawn.global_position, 2)
+	FlyDownTween.tween_property(%TransitionCover, "modulate:a", 0, 1)
 	
 	await FlyDownTween.finished
 	VelocityX = 0
@@ -81,7 +86,7 @@ func _physics_process(Delta: float) -> void:
 	Direction = Input.get_axis("MoveLeft", "MoveRight")
 	WindDirection = Input.get_vector("WindLeft", "WindRight", "WindUp", "WindDown")
 	
-	if Hit: return
+	if Hit || Teleporting: return
 	
 	_SetManaBar()
 	

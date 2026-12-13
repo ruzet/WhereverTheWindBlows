@@ -4,18 +4,14 @@ extends Camera2D
 
 var CameraSpeed = 4
 
-func TweenToSpawn():
+func TPToSpawn():
 	if !Jasmine.CurrentSpawn: return
 	
 	var FinalPosition = Jasmine.CurrentSpawn.global_position
-	var NewTween = create_tween()
-	NewTween.set_ease(Tween.EASE_OUT)
-	NewTween.set_trans(Tween.TRANS_QUAD)
-	
 	FinalPosition.x = clamp(FinalPosition.x, limit_left, limit_right)
 	FinalPosition.y = clamp(FinalPosition.y, limit_top, limit_bottom)
 	
-	NewTween.tween_property(self, "global_position", FinalPosition, 2.5)
+	global_position = FinalPosition
 
 func _process(Delta: float) -> void:
 	if Jasmine.Hit: return

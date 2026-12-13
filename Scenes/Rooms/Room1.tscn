@@ -2,9 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://7f2tnr18k18l" path="res://Scenes/Platform.tscn" id="1_o25ql"]
 [ext_resource type="PackedScene" uid="uid://cumtj8tvlb0ea" path="res://Scenes/Exit.tscn" id="3_f4spw"]
+[ext_resource type="PackedScene" uid="uid://br3pt8xp5y6jj" path="res://Scenes/Spikes.tscn" id="3_x5lkd"]
 
 [node name="Room1" type="Node2D" unique_id=524783485]
-metadata/Size = Vector2(8700, 2000)
+metadata/Size = Vector2(8700, 3000)
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1358695156]
 position = Vector2(0, 1000)
@@ -78,3 +79,10 @@ scale = Vector2(7, 60)
 
 [node name="Dangers" type="Node2D" parent="." unique_id=1134236580]
 position = Vector2(0, 1000)
+
+[node name="Spikes" parent="Dangers" unique_id=1743017141 instance=ExtResource("3_x5lkd")]
+position = Vector2(2702, 1633)
+scale = Vector2(12.5, 12.5)
+region_rect = Rect2(0, 0, 800, 16)
+Spikes = 50.0
+SpikeSize = 200.0

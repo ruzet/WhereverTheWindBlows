@@ -33,6 +33,17 @@ offset_bottom = 1043.0
 theme_override_font_sizes/font_size = 50
 value = 50.0
 
+[node name="TransitionCover" type="ColorRect" parent="UI/Root" unique_id=1740819438]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
 [node name="Jasmine" type="CharacterBody2D" parent="." unique_id=1311118609]
 position = Vector2(200, 450)
 script = ExtResource("1_8etcy")
