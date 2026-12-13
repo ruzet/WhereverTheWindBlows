@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
+@onready var CurrentSpawn: Node2D
 @onready var ManaBar: ProgressBar = %ManaBar
-@onready var CurrentSpawn: Node2D = $"../LeftSpawn"
+@onready var Camera: Camera2D = $"../Camera"
 
 var Hit = false 
 
@@ -40,10 +41,11 @@ func _SetManaBar():
 	ManaBar.max_value = MaxMana
 	ManaBar.value = Mana
 	
-func _Hit(Body: Object):
+func GotHit(Body: Object):
 	if Body != self || Hit: return
 	Hit = true
 	z_index = 100
+	Camera.TweenToSpawn()
 	
 	var FlyUpTween = create_tween()
 	FlyUpTween.set_ease(Tween.EASE_IN)
@@ -66,11 +68,8 @@ func _Hit(Body: Object):
 	await FlyDownTween.finished
 	VelocityX = 0
 	VelocityY = 0
+	z_index = 0
 	Hit = false
-	
-func _ready() -> void:
-	for Danger: Area2D in get_tree().get_nodes_in_group("Danger"):
-		Danger.body_entered.connect(_Hit)
 
 func _input(Event: InputEvent) -> void:
 	if Event.is_action_pressed("Jump") && is_on_floor(): VelocityY = JumpPower

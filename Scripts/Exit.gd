@@ -7,5 +7,6 @@ extends Area2D
 func _ready() -> void:
 	body_entered.connect(func(Body: Node2D):
 		if Body.name != "Jasmine": return
-		get_tree().current_scene.LoadRoom.call_deferred(NextRoom)
+		if Body.Hit: return
+		get_tree().current_scene.LoadRoom.call_deferred(NextRoom, "LeftSpawn" if LeftSpawn else "RightSpawn")
 	)
