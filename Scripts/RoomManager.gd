@@ -16,7 +16,9 @@ func LoadRoom(RoomName: String, SpawnName: String = "LeftSpawn"):
 	Jasmine.global_position = Jasmine.CurrentSpawn.global_position
 	Camera.global_position = Jasmine.global_position
 	
-	for Danger: Area2D in get_tree().get_nodes_in_group("Danger"): Danger.body_entered.connect(Jasmine.GotHit)
+	for Danger: Area2D in get_tree().get_nodes_in_group("Danger"):
+		if !Danger.is_connected("body_entered", Jasmine.GotHit): 
+			Danger.body_entered.connect(Jasmine.GotHit)
 	Camera.limit_left = 0
 	Camera.limit_top = 0
 	Camera.limit_right = LoadedRoom.get_meta("Size").x

@@ -9,4 +9,4 @@ extends Sprite2D
 func _process(_Delta: float) -> void:
 	region_rect = Rect2(0.0, 0.0, Spikes * 16.0, 16.0)
 	scale = Vector2(SpikeSize / 16.0, SpikeSize / 16.0)
-	Hitbox.shape.size = Vector2(16 * Spikes - 9, 5)
+	Hitbox.shape.size = Vector2(16 * Spikes - 4, 5)
