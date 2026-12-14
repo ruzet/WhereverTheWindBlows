@@ -4,6 +4,24 @@
 [ext_resource type="Script" uid="uid://vb5ystmvokpq" path="res://Scripts/RoomManager.gd" id="1_frf35"]
 [ext_resource type="Script" uid="uid://bkpl831w0cd83" path="res://Scripts/Camera.gd" id="3_yprpe"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yprpe"]
+bg_color = Color(0.071473755, 0.21804616, 0.39740103, 1)
+skew = Vector2(1, 0)
+border_width_left = 8
+border_width_top = 5
+border_width_right = 8
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ybmw1"]
+bg_color = Color(0.3287304, 0.6159659, 0.91751486, 1)
+skew = Vector2(1, 0)
+border_width_left = 8
+border_width_top = 5
+border_width_right = 8
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
 size = Vector2(100, 150)
 
@@ -26,12 +44,27 @@ grow_vertical = 2
 [node name="ManaBar" type="ProgressBar" parent="UI/Root" unique_id=41606500]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 23.0
-offset_top = 936.0
-offset_right = 446.0
-offset_bottom = 1043.0
-theme_override_font_sizes/font_size = 50
-value = 50.0
+offset_left = 78.0
+offset_top = 944.0
+offset_right = 501.0
+offset_bottom = 1051.0
+theme_override_styles/background = SubResource("StyleBoxFlat_yprpe")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ybmw1")
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="UI/Root/ManaBar" unique_id=949861774]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 40
+text = "Mana: 50"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TransitionCover" type="ColorRect" parent="UI/Root" unique_id=1740819438]
 unique_name_in_owner = true

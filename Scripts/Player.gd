@@ -7,8 +7,8 @@ extends CharacterBody2D
 var Hit = false 
 var Teleporting = false
 
-var MaxMana = 100
-var Mana = 100
+var MaxMana = 100.0
+var Mana = 100.0
 var ManaPerSecond = 20
 var TimeUntilRecovery = 0.0
 var Recovering = false
@@ -38,14 +38,15 @@ var WindRiseSpeed = -400.0
 var WindFallAccel = 1000.0
 var WindTime = 0.0
 	
-func _SetManaBar():
+func _SetManaBar(Delta: float):
 	ManaBar.max_value = MaxMana
-	ManaBar.value = Mana
+	ManaBar.value = lerp(ManaBar.value, Mana, Delta)
+	ManaBar.find_child("Label").text = "Mana: " + str(snappedf(Mana, 0.1)) + "/" + str(MaxMana)
 	
 func _ApplyWind(LastWindDirection: Vector2, Delta: float):
 	if Mana > 0.0 and WindDirection != Vector2.ZERO:
 		Mana -= Delta * 20.0
-		Mana = max(Mana, 0)
+		Mana = max(Mana, 0.0)
 		WindTime += Delta
 		
 		if is_on_floor():
@@ -59,18 +60,17 @@ func _ApplyWind(LastWindDirection: Vector2, Delta: float):
 			elif WindDirection.y < 0.0: VelocityY = move_toward(VelocityY, WindRiseSpeed * abs(WindDirection.y), WindHoverAccel * 2.0 * Delta)
 			elif WindDirection.y > 0.0: VelocityY += WindDirection.y * WindFallAccel * Delta
 	else:
-		if LastWindDirection != Vector2.ZERO and WindTime > 0.0:
-			TimeUntilRecovery = WindTime / 4.0
+		if LastWindDirection != Vector2.ZERO and WindTime > 0.0: TimeUntilRecovery = WindTime / 4.0
 		WindTime = 0.0
 	
 func Transition(TimeBetween: float):
 	var OpaqueTween = create_tween()
-	OpaqueTween.tween_property(%TransitionCover, "modulate:a", 1, 1)
+	OpaqueTween.tween_property(%TransitionCover, "modulate:a", 1.0, 1.0)
 	
 	await get_tree().create_timer(TimeBetween).timeout
 	
 	var TransparentTween = create_tween()
-	TransparentTween.tween_property(%TransitionCover, "modulate:a", 0, 1)
+	TransparentTween.tween_property(%TransitionCover, "modulate:a", 0.0, 1.0)
 	
 func GotHit(Body: Object):
 	if Body != self || Hit || Teleporting: return
@@ -80,25 +80,25 @@ func GotHit(Body: Object):
 	var FlyUpTween = create_tween()
 	FlyUpTween.set_ease(Tween.EASE_IN)
 	FlyUpTween.set_trans(Tween.TRANS_QUINT)
-	FlyUpTween.tween_property(self, "global_position:y", global_position.y - 1000, 1)
+	FlyUpTween.tween_property(self, "global_position:y", global_position.y - 1000.0, 1.0)
 	
 	var FlyLeftTween = create_tween()
 	FlyLeftTween.set_ease(Tween.EASE_OUT)
 	FlyLeftTween.set_trans(Tween.TRANS_QUAD)
-	FlyLeftTween.tween_property(self, "global_position:x", global_position.x - (300 * sign(global_position.x - CurrentSpawn.global_position.x)), 0.9)
+	FlyLeftTween.tween_property(self, "global_position:x", global_position.x - (300.0 * sign(global_position.x - CurrentSpawn.global_position.x)), 0.9)
 	
 	await get_tree().create_timer(1.5).timeout
-	global_position = Vector2(CurrentSpawn.global_position.x, -1000)
+	global_position = Vector2(CurrentSpawn.global_position.x, -1000.0)
 	Camera.TPToSpawn()
 	
 	var FlyDownTween = create_tween()
 	FlyDownTween.set_ease(Tween.EASE_OUT)
 	FlyDownTween.set_trans(Tween.TRANS_QUINT)
-	FlyDownTween.tween_property(self, "global_position", CurrentSpawn.global_position, 2)
+	FlyDownTween.tween_property(self, "global_position", CurrentSpawn.global_position, 2.0)
 	
 	await FlyDownTween.finished
-	VelocityX = 0
-	VelocityY = 0
+	VelocityX = 0.0
+	VelocityY = 0.0
 	z_index = 0
 	Hit = false
 
@@ -113,8 +113,7 @@ func _physics_process(Delta: float) -> void:
 	WindDirection = Input.get_vector("WindLeft", "WindRight", "WindUp", "WindDown")
 	
 	if Hit || Teleporting: return
-	print("Mana: ", Mana, " | TimeUntilRecovery: ", TimeUntilRecovery, " | WindDir: ", WindDirection)
-	_SetManaBar()
+	_SetManaBar(Delta * 5.0)
 	
 	if TimeUntilRecovery > 0.0: TimeUntilRecovery -= Delta
 	CanRecover = TimeUntilRecovery <= 0.0
